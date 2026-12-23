@@ -1,11 +1,11 @@
-FROM node:26-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run typecheck && npm test && npm run build
 
-FROM node:26-alpine
+FROM node:26.15.1-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
